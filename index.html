@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>India's Current Situation | Animated Responsive Website</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css"/>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#050816;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* CUSTOM SCROLLBAR */
+
+::-webkit-scrollbar{
+    width:10px;
+}
+
+::-webkit-scrollbar-track{
+    background:#0a0f2c;
+}
+
+::-webkit-scrollbar-thumb{
+    background:linear-gradient(#ff9933,#138808);
+    border-radius:10px;
+}
+
+/* PARTICLE BACKGROUND */
+
+#particles{
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    z-index:-1;
+}
+
+/* NAVBAR */
+
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(0,0,0,0.4);
+    backdrop-filter:blur(10px);
+    z-index:1000;
+}
+
+.logo{
+    font-size:2rem;
+    font-weight:800;
+    color:#ff9933;
+    animation:glow 2s infinite alternate;
+}
+
+nav ul{
+    display:flex;
+    gap:30px;
+    list-style:none;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:white;
+    transition:0.4s;
+    position:relative;
+}
+
+nav ul li a:hover{
+    color:#00e5ff;
+}
+
+nav ul li a::after{
+    content:'';
+    width:0%;
+    height:2px;
+    background:#00e5ff;
+    position:absolute;
+    left:0;
+    bottom:-5px;
+    transition:0.4s;
+}
+
+nav ul li a:hover::after{
+    width:100%;
+}
+
+/* HERO SECTION */
+
+.hero{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    background:
+    linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.7)),
+    url('https://images.unsplash.com/photo-1524492412937-b28074a5d7da?q=80&w=1400&auto=format&fit=crop');
+    background-size:cover;
+    background-position:center;
+    position:relative;
+}
+
+.hero h1{
+    font-size:5rem;
+    font-weight:800;
+    animation:slideDown 1.5s ease;
+}
+
+.hero span{
+    color:#ff9933;
+}
+
+.hero p{
+    width:70%;
+    margin-top:20px;
+    font-size:1.2rem;
+    line-height:2;
+    animation:fadeIn 2s ease;
+}
+
+.hero-btns{
+    margin-top:40px;
+    display:flex;
+    gap:20px;
+}
+
+.btn{
+    padding:15px 35px;
+    border:none;
+    border-radius:40px;
+    font-size:1rem;
+    cursor:pointer;
+    transition:0.5s;
+    font-weight:600;
+}
+
+.primary-btn{
+    background:linear-gradient(45deg,#ff9933,#138808);
+    color:white;
+    animation:pulse 2s infinite;
+}
+
+.secondary-btn{
+    background:transparent;
+    border:2px solid #00e5ff;
+    color:#00e5ff;
+}
+
+.btn:hover{
+    transform:translateY(-5px) scale(1.05);
+    box-shadow:0 0 20px #00e5ff;
+}
+
+/* FLOATING SHAPES */
+
+.shape{
+    position:absolute;
+    border-radius:50%;
+    animation:float 8s infinite linear;
+    opacity:0.4;
+}
+
+.shape1{
+    width:100px;
+    height:100px;
+    background:#ff9933;
+    top:20%;
+    left:10%;
+}
+
+.shape2{
+    width:150px;
+    height:150px;
+    background:#138808;
+    bottom:20%;
+    right:10%;
+}
+
+.shape3{
+    width:70px;
+    height:70px;
+    background:#00e5ff;
+    top:50%;
+    left:80%;
+}
+
+/* SECTION GENERAL */
+
+section{
+    padding:120px 10%;
+}
+
+.section-title{
+    text-align:center;
+    font-size:3rem;
+    margin-bottom:70px;
+    color:#00e5ff;
+    position:relative;
+}
+
+.section-title::after{
+    content:'';
+    width:120px;
+    height:4px;
+    background:linear-gradient(to right,#ff9933,#138808);
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+    bottom:-20px;
+}
+
+/* CARDS */
+
+.card-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:20px;
+    padding:40px 30px;
+    transition:0.5s;
+    backdrop-filter:blur(10px);
+    position:relative;
+    overflow:hidden;
+}
+
+.card::before{
+    content:'';
+    position:absolute;
+    width:200%;
+    height:200%;
+    background:linear-gradient(45deg,transparent,#00e5ff,transparent);
+    top:-50%;
+    left:-50%;
+    transform:rotate(45deg);
+    animation:shine 5s infinite;
+}
+
+.card:hover{
+    transform:translateY(-15px) rotate(1deg);
+    box-shadow:0 0 25px rgba(0,229,255,0.5);
+}
+
+.card h3{
+    color:#ff9933;
+    margin-bottom:20px;
+    font-size:1.5rem;
+}
+
+.card p{
+    line-height:1.8;
+    color:#ddd;
+}
+
+/* STATS */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:30px;
+}
+
+.stat-box{
+    background:rgba(255,255,255,0.05);
+    padding:40px;
+    text-align:center;
+    border-radius:20px;
+    transition:0.5s;
+}
+
+.stat-box:hover{
+    transform:scale(1.05);
+    background:rgba(255,255,255,0.1);
+}
+
+.stat-box h2{
+    font-size:3rem;
+    color:#00e5ff;
+}
+
+.stat-box p{
+    margin-top:10px;
+}
+
+/* TIMELINE */
+
+.timeline{
+    position:relative;
+    max-width:1200px;
+    margin:auto;
+}
+
+.timeline::after{
+    content:'';
+    position:absolute;
+    width:6px;
+    background:#00e5ff;
+    top:0;
+    bottom:0;
+    left:50%;
+    margin-left:-3px;
+}
+
+.timeline-container{
+    padding:20px 40px;
+    position:relative;
+    width:50%;
+}
+
+.timeline-container.left{
+    left:0;
+}
+
+.timeline-container.right{
+    left:50%;
+}
+
+.timeline-content{
+    background:rgba(255,255,255,0.08);
+    padding:30px;
+    border-radius:20px;
+    backdrop-filter:blur(10px);
+    transition:0.5s;
+}
+
+.timeline-content:hover{
+    transform:scale(1.03);
+}
+
+/* GALLERY */
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:20px;
+}
+
+.gallery img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:20px;
+    transition:0.5s;
+}
+
+.gallery img:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 25px #00e5ff;
+}
+
+/* CONTACT */
+
+.contact{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.contact form{
+    width:100%;
+    max-width:700px;
+    background:rgba(255,255,255,0.05);
+    padding:40px;
+    border-radius:20px;
+    backdrop-filter:blur(10px);
+}
+
+.contact input,
+.contact textarea{
+    width:100%;
+    padding:15px;
+    margin:15px 0;
+    border:none;
+    border-radius:10px;
+    background:#0f172a;
+    color:white;
+}
+
+.contact button{
+    width:100%;
+}
+
+/* FOOTER */
+
+footer{
+    padding:40px;
+    text-align:center;
+    background:#020617;
+}
+
+footer p{
+    color:#aaa;
+}
+
+/* ANIMATIONS */
+
+@keyframes glow{
+    from{
+        text-shadow:0 0 10px #ff9933;
+    }
+    to{
+        text-shadow:0 0 25px #138808;
+    }
+}
+
+@keyframes slideDown{
+    from{
+        opacity:0;
+        transform:translateY(-100px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+    }
+    to{
+        opacity:1;
+    }
+}
+
+@keyframes pulse{
+    0%{
+        transform:scale(1);
+    }
+    50%{
+        transform:scale(1.05);
+    }
+    100%{
+        transform:scale(1);
+    }
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(0px);
+    }
+    50%{
+        transform:translateY(-30px);
+    }
+    100%{
+        transform:translateY(0px);
+    }
+}
+
+@keyframes shine{
+    0%{
+        left:-100%;
+    }
+    100%{
+        left:100%;
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width:992px){
+
+    .hero h1{
+        font-size:3rem;
+    }
+
+    .hero p{
+        width:90%;
+    }
+
+    .timeline::after{
+        left:20px;
+    }
+
+    .timeline-container{
+        width:100%;
+        padding-left:70px;
+        padding-right:20px;
+    }
+
+    .timeline-container.right{
+        left:0;
+    }
+
+}
+
+@media(max-width:768px){
+
+    nav ul{
+        display:none;
+    }
+
+    .hero h1{
+        font-size:2.5rem;
+    }
+
+    .section-title{
+        font-size:2rem;
+    }
+
+    .hero-btns{
+        flex-direction:column;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<!-- NAVBAR -->
+
+<nav>
+    <div class="logo">INDIA 2026</div>
+
+    <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#economy">Economy</a></li>
+        <li><a href="#technology">Technology</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#future">Future</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <div class="shape shape1"></div>
+    <div class="shape shape2"></div>
+    <div class="shape shape3"></div>
+
+    <h1>India's <span>Current Situation</span></h1>
+
+    <p>
+        India is rapidly transforming through technology, innovation,
+        digitalization, economic growth, education reforms,
+        renewable energy, and infrastructure development.
+        This animated project highlights India's progress,
+        challenges, and future vision in a modern interactive way.
+    </p>
+
+    <div class="hero-btns">
+        <button class="btn primary-btn">Explore India</button>
+        <button class="btn secondary-btn">Learn More</button>
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+    <h2 class="section-title" data-aos="zoom-in">
+        About India
+    </h2>
+
+    <div class="card-container">
+
+        <div class="card" data-aos="fade-right">
+            <h3>Population</h3>
+            <p>
+                India is one of the most populated countries
+                with a strong youth population contributing
+                to innovation, startups, and technological growth.
+            </p>
+        </div>
+
+        <div class="card" data-aos="fade-up">
+            <h3>Culture</h3>
+            <p>
+                India is known for its rich cultural diversity,
+                languages, traditions, festivals, arts,
+                and historical heritage.
+            </p>
+        </div>
+
+        <div class="card" data-aos="fade-left">
+            <h3>Development</h3>
+            <p>
+                Massive development projects are improving
+                transportation, digital systems, healthcare,
+                and education sectors.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- STATS -->
+
+<section>
+
+    <h2 class="section-title" data-aos="zoom-in">
+        India in Numbers
+    </h2>
+
+    <div class="stats">
+
+        <div class="stat-box" data-aos="flip-left">
+            <h2 class="counter" data-target="140">0</h2>
+            <p>Crore Population</p>
+        </div>
+
+        <div class="stat-box" data-aos="flip-right">
+            <h2 class="counter" data-target="500">0</h2>
+            <p>Million Internet Users</p>
+        </div>
+
+        <div class="stat-box" data-aos="flip-up">
+            <h2 class="counter" data-target="100000">0</h2>
+            <p>Startups</p>
+        </div>
+
+        <div class="stat-box" data-aos="flip-down">
+            <h2 class="counter" data-target="75">0</h2>
+            <p>Years of Progress</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ECONOMY -->
+
+<section id="economy">
+
+    <h2 class="section-title" data-aos="fade-up">
+        Economic Growth
+    </h2>
+
+    <div class="card-container">
+
+        <div class="card" data-aos="zoom-in">
+            <h3>GDP Growth</h3>
+            <p>
+                India remains among the world's fastest-growing
+                economies with expanding infrastructure,
+                digital payment systems, and global investments.
+            </p>
+        </div>
+
+        <div class="card" data-aos="zoom-in-up">
+            <h3>Startup Ecosystem</h3>
+            <p>
+                India has become a startup hub with thousands
+                of companies in AI, fintech, health-tech,
+                and e-commerce sectors.
+            </p>
+        </div>
+
+        <div class="card" data-aos="zoom-in-down">
+            <h3>Manufacturing</h3>
+            <p>
+                Government initiatives like Make in India
+                are boosting domestic production and exports.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- TECHNOLOGY -->
+
+<section id="technology">
+
+    <h2 class="section-title" data-aos="zoom-in">
+        Technology Revolution
+    </h2>
+
+    <div class="card-container">
+
+        <div class="card" data-aos="fade-right">
+            <h3>Artificial Intelligence</h3>
+            <p>
+                AI is transforming healthcare, education,
+                agriculture, and governance systems.
+            </p>
+        </div>
+
+        <div class="card" data-aos="fade-up">
+            <h3>Digital India</h3>
+            <p>
+                Online government services and digital
+                transactions are simplifying daily life.
+            </p>
+        </div>
+
+        <div class="card" data-aos="fade-left">
+            <h3>ISRO Missions</h3>
+            <p>
+                India is becoming a global leader
+                in affordable and successful space missions.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- EDUCATION -->
+
+<section id="education">
+
+    <h2 class="section-title" data-aos="fade-up">
+        Education & Youth
+    </h2>
+
+    <div class="timeline">
+
+        <div class="timeline-container left" data-aos="fade-right">
+            <div class="timeline-content">
+                <h3>Smart Classrooms</h3>
+                <p>
+                    Schools are rapidly adopting digital
+                    learning tools and interactive technologies.
+                </p>
+            </div>
+        </div>
+
+        <div class="timeline-container right" data-aos="fade-left">
+            <div class="timeline-content">
+                <h3>Online Learning</h3>
+                <p>
+                    Students are learning coding, AI,
+                    robotics, and programming through online platforms.
+                </p>
+            </div>
+        </div>
+
+        <div class="timeline-container left" data-aos="fade-right">
+            <div class="timeline-content">
+                <h3>Skill Development</h3>
+                <p>
+                    Skill India programs are preparing youth
+                    for future job opportunities.
+                </p>
+            </div>
+        </div>
+
+        <div class="timeline-container right" data-aos="fade-left">
+            <div class="timeline-content">
+                <h3>Innovation</h3>
+                <p>
+                    Students are participating in startups,
+                    hackathons, and technological competitions.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FUTURE -->
+
+<section id="future">
+
+    <h2 class="section-title" data-aos="zoom-in">
+        Future of India
+    </h2>
+
+    <div class="card-container">
+
+        <div class="card" data-aos="flip-left">
+            <h3>Green Energy</h3>
+            <p>
+                Solar and renewable energy projects are
+                increasing to create a sustainable future.
+            </p>
+        </div>
+
+        <div class="card" data-aos="flip-right">
+            <h3>Smart Cities</h3>
+            <p>
+                Smart infrastructure and transportation
+                are improving urban development.
+            </p>
+        </div>
+
+        <div class="card" data-aos="flip-up">
+            <h3>Global Leadership</h3>
+            <p>
+                India is emerging as a major global
+                economic and technological leader.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- GALLERY -->
+
+<section id="gallery">
+
+    <h2 class="section-title" data-aos="zoom-in">
+        India Gallery
+    </h2>
+
+    <div class="gallery">
+
+        <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?q=80&w=1200&auto=format&fit=crop" data-aos="zoom-in">
+
+        <img src="https://images.unsplash.com/photo-1477587458883-47145ed94245?q=80&w=1200&auto=format&fit=crop" data-aos="zoom-in">
+
+        <img src="https://images.unsplash.com/photo-1506461883276-594a12b11cf3?q=80&w=1200&auto=format&fit=crop" data-aos="zoom-in">
+
+        <img src="https://images.unsplash.com/photo-1514222134-b57cbb8ce073?q=80&w=1200&auto=format&fit=crop" data-aos="zoom-in">
+
+        <img src="https://images.unsplash.com/photo-1598091383021-15ddea10925d?q=80&w=1200&auto=format&fit=crop" data-aos="zoom-in">
+
+        <img src="https://images.unsplash.com/photo-1532375810709-75b1da00537c?q=80&w=1200&auto=format&fit=crop" data-aos="zoom-in">
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+    <h2 class="section-title" data-aos="fade-up">
+        Contact
+    </h2>
+
+    <div class="contact">
+
+        <form data-aos="zoom-in">
+
+            <input type="text" placeholder="Enter Your Name">
+
+            <input type="email" placeholder="Enter Your Email">
+
+            <textarea rows="6" placeholder="Your Message"></textarea>
+
+            <button class="btn primary-btn">
+                Send Message
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        Final CCA Project | Fully Responsive Animated Website
+        About India's Current Situation
+    </p>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+<script>
+
+/* AOS ANIMATION */
+
+AOS.init({
+    duration:1500,
+    once:false
+});
+
+/* COUNTER ANIMATION */
+
+const counters = document.querySelectorAll('.counter');
+
+counters.forEach(counter => {
+
+    counter.innerText = '0';
+
+    const updateCounter = () => {
+
+        const target = +counter.getAttribute('data-target');
+
+        const c = +counter.innerText;
+
+        const increment = target / 200;
+
+        if(c < target){
+
+            counter.innerText = `${Math.ceil(c + increment)}`;
+
+            setTimeout(updateCounter,10);
+
+        } else {
+
+            counter.innerText = target;
+
+        }
+
+    };
+
+    updateCounter();
+
+});
+
+/* PARTICLE BACKGROUND */
+
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particlesArray = [];
+
+class Particle{
+
+    constructor(){
+
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 3 + 1;
+        this.speedX = Math.random() * 2 - 1;
+        this.speedY = Math.random() * 2 - 1;
+
+    }
+
+    update(){
+
+        this.x += this.speedX;
+        this.y += this.speedY;
+
+        if(this.x > canvas.width) this.x = 0;
+        if(this.x < 0) this.x = canvas.width;
+
+        if(this.y > canvas.height) this.y = 0;
+        if(this.y < 0) this.y = canvas.height;
+
+    }
+
+    draw(){
+
+        ctx.fillStyle = "white";
+
+        ctx.beginPath();
+
+        ctx.arc(this.x,this.y,this.size,0,Math.PI * 2);
+
+        ctx.fill();
+
+    }
+
+}
+
+function initParticles(){
+
+    particlesArray = [];
+
+    for(let i=0;i<150;i++){
+
+        particlesArray.push(new Particle());
+
+    }
+
+}
+
+initParticles();
+
+function animateParticles(){
+
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    particlesArray.forEach(particle => {
+
+        particle.update();
+        particle.draw();
+
+    });
+
+    requestAnimationFrame(animateParticles);
+
+}
+
+animateParticles();
+
+window.addEventListener('resize',()=>{
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    initParticles();
+
+});
+
+/* NAVBAR SCROLL EFFECT */
+
+window.addEventListener('scroll',()=>{
+
+    const nav = document.querySelector('nav');
+
+    nav.classList.toggle('sticky',window.scrollY > 50);
+
+});
+
+/* BUTTON EFFECT */
+
+const buttons = document.querySelectorAll('.btn');
+
+buttons.forEach(button=>{
+
+    button.addEventListener('mousemove',e=>{
+
+        const x = e.offsetX;
+        const y = e.offsetY;
+
+        button.style.background =
+        `radial-gradient(circle at ${x}px ${y}px,#00e5ff,#138808)`;
+
+    });
+
+});
+
+/* TYPING EFFECT */
+
+const text = "India's Current Situation";
+let index = 0;
+
+function typingEffect(){
+
+    if(index < text.length){
+
+        document.title += text.charAt(index);
+
+        index++;
+
+        setTimeout(typingEffect,200);
+
+    }
+
+}
+
+typingEffect();
+
+</script>
+
+</body>
+</html>
